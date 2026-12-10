@@ -26,11 +26,30 @@ An **end-to-end AI investment research system** that looks at companies through 
 
 **Routing:** ≥ 80 → ✅ client-ready · 60–79 → ⚠️ flagged for a reviewer · < 60 → 🛑 held for human review
 
+## 📁 Project structure
+```
+duallens/
+├── config.py                 # shared imports, API keys, models, companies, thresholds
+├── market_data.py            # financial lens: yfinance metrics + charts
+├── ingestion.py              # narrative lens: PDF loading, chunking, ChromaDB embeddings
+├── rag.py                    # grounded Q&A: prompts, company-filtered retrieval, answer fn
+├── retrieval_diagnostics.py  # retrieval hit-rate against the gold set
+├── evaluation.py             # LLM-as-a-Judge (3 rubrics) + gold-set accuracy baseline
+├── optimization.py           # DSPy program + GEPA prompt optimisation, held-out proof
+├── decision.py               # evidence digests, fused ranking, confidence score + routing
+└── __main__.py               # runs every stage in order
+examples/
+└── rag_examples.py           # the five RAG test questions
+duallens-ai-investment-research.ipynb   # full notebook with outputs
+```
+
 ## 🚀 Running it
-1. Open `duallens-ai-investment-research.ipynb` in Colab or Jupyter.
-2. `pip install -r requirements.txt`, then restart the runtime.
-3. Copy `config.example.json` to `config.json` and add your OpenAI key. **Never commit `config.json`.**
-4. Run the cells in order. The company documents used in the course are **not included**.
+1. `pip install -r requirements.txt`
+2. Copy `config.example.json` to `config.json` and add your OpenAI key. **Never commit `config.json`.**
+3. Put `Project_Datafiles.zip` and `golden_retrieval.csv` (not included) in a `data/` folder, or set `DATA_DIR`.
+4. Run the whole pipeline: `python -m duallens`, or just the RAG examples: `python -m examples.rag_examples`
+
+Or open the notebook in Colab/Jupyter and run the cells in order. The modules hold the same code, organised by function.
 
 ## 📚 What I learned
 A recommendation without a measured confidence isn't trustworthy. Evaluation (judges plus a gold set) has to come before optimisation, and an optimised prompt only counts if it wins on questions it never saw.
