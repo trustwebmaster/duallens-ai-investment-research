@@ -9,7 +9,11 @@ An **end-to-end AI investment research system** that looks at companies through 
 
 ---
 
-## 🧠 Pipeline
+## 🧠 Architecture
+
+![Layered architecture: investment question, two research lenses in LangChain, grounded synthesis with gpt-4o-mini, LLM-as-a-Judge evaluation and a confidence router, with yfinance, ChromaDB, DSPy GEPA and human review beside them](docs/architecture.png)
+
+### Pipeline
 
 1. **Financial lens:** market data and metrics via `yfinance`, visualised with Matplotlib
 2. **Narrative lens:** PDF ingestion (`PyPDFLoader`), chunking (`RecursiveCharacterTextSplitter`), OpenAI embeddings into **ChromaDB**
